@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자격증 알아보기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #86868b;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .cert-card {
+            background: #f5f5f7;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            min-height: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .cert-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+
+        .cert-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .cert-info {
+            margin-top: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #515154;
+            min-width: 100px;
+            font-size: 15px;
+        }
+
+        .info-value {
+            color: #1d1d1f;
+            flex: 1;
+            font-size: 15px;
+        }
+
+        .subjects {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        .subjects-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #515154;
+            margin-bottom: 12px;
+        }
+
+        .subject-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f7;
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+
+        .subject-item:last-child {
+            border-bottom: none;
+        }
+
+        .loading {
+            opacity: 0.5;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .loading-text {
+            font-size: 18px;
+            color: #86868b;
+        }
+
+        .button {
+            background: #0071e3;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #0077ed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 113, 227, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button:disabled {
+            background: #d2d2d7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error {
+            background: #ff3b30;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+        }
+
+        .error.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .info-notice {
+            background: #fff8e1;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .cert-title {
+                font-size: 20px;
+            }
+
+            .cert-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .info-label {
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📜 자격증 알아보기</h1>
+        <p class="subtitle">국가기술자격 정보를 확인하세요</p>
+        
+        <div class="info-notice">
+            💡 <strong>실제 API 사용 안내:</strong> 현재는 샘플 데이터로 작동합니다. 
+            실제 API를 사용하려면 <a href="https://www.data.go.kr/data/15064564/openapi.do" target="_blank" style="color: #0071e3; text-decoration: none; font-weight: 600;">공공데이터포털</a>에서 
+            인증키를 발급받아 코드의 API_KEY 부분을 교체하세요.
+        </div>
+
+        <div class="cert-card" id="certCard">
+            <div class="loading" id="loadingState">
+                <p class="loading-text">버튼을 눌러 자격증 정보를 확인하세요!</p>
+            </div>
+            <div id="certContent" style="display: none;"></div>
+        </div>
+
+        <button class="button" id="getCertBtn" onclick="getCertification()">
+            랜덤 자격증 정보 보기
+        </button>
+
+        <div class="error" id="errorMessage"></div>
+    </div>
+
+    <script>
+        const certCard = document.getElementById('certCard');
+        const certContent = document.getElementById('certContent');
+        const loadingState = document.getElementById('loadingState');
+        const getCertBtn = document.getElementById('getCertBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // 샘플 자격증 데이터 (실제 API 응답 형식을 모방)
+        const sampleCertifications = [
+            {
+                name: "정보처리기사",
+                grade: "기사",
+                field: "정보기술",
+                description: "컴퓨터 시스템 설계, 개발, 운영 등 정보시스템 전문가",
+                subjects: [
+                    "소프트웨어 설계",
+                    "소프트웨어 개발",
+                    "데이터베이스 구축",
+                    "프로그래밍 언어 활용",
+                    "정보시스템 구축관리"
+                ],
+                career: "4년",
+                examFee: "19,400원"
+            },
+            {
+                name: "빅데이터분석기사",
+                grade: "기사",
+                field: "정보기술",
+                description: "빅데이터 수집, 저장, 처리 및 분석 전문가",
+                subjects: [
+                    "빅데이터 분석 기획",
+                    "빅데이터 탐색",
+                    "빅데이터 모델링",
+                    "빅데이터 결과 해석"
+                ],
+                career: "4년",
+                examFee: "19,400원"
+            },
+            {
+                name: "네트워크관리사",
+                grade: "2급",
+                field: "정보통신",
+                description: "네트워크 시스템 설계, 구축, 운영 및 관리 전문가",
+                subjects: [
+                    "네트워크 일반",
+                    "TCP/IP",
+                    "네트워크 운용기기",
+                    "NOS(Network Operating System)"
+                ],
+                career: "2년",
+                examFee: "18,800원"
+            },
+            {
+                name: "컴퓨터활용능력",
+                grade: "1급",
+                field: "사무자동화",
+                description: "스프레드시트, 데이터베이스 활용 능력 평가",
+                subjects: [
+                    "컴퓨터 일반",
+                    "스프레드시트 일반",
+                    "스프레드시트 실무",
+                    "데이터베이스 일반",
+                    "데이터베이스 실무"
+                ],
+                career: "없음",
+                examFee: "20,000원"
+            },
+            {
+                name: "정보보안기사",
+                grade: "기사",
+                field: "정보보안",
+                description: "정보시스템 보안 및 관리 전문가",
+                subjects: [
+                    "시스템 보안",
+                    "네트워크 보안",
+                    "애플리케이션 보안",
+                    "정보보안 일반",
+                    "정보보안 관리 및 법규"
+                ],
+                career: "4년",
+                examFee: "19,400원"
+            },
+            {
+                name: "웹디자인기능사",
+                grade: "기능사",
+                field: "디자인",
+                description: "웹사이트 기획, 디자인, 제작 능력 평가",
+                subjects: [
+                    "웹사이트 UI/UX 디자인",
+                    "웹페이지 제작",
+                    "웹 콘텐츠 제작"
+                ],
+                career: "1년",
+                examFee: "14,500원"
+            }
+        ];
+
+        // 실제 API를 사용할 경우 아래 함수를 사용하세요
+        /*
+        async function getCertificationFromAPI() {
+            const API_KEY = 'YOUR_API_KEY_HERE'; // 공공데이터포털에서 발급받은 인증키
+            const API_URL = 'https://apis.data.go.kr/B490007/qualExamSchd/getQualExamSchdList';
+            
+            try {
+                const response = await fetch(`${API_URL}?serviceKey=${API_KEY}&numOfRows=10&pageNo=1&dataType=json`);
+                
+                if (!response.ok) {
+                    throw new Error('API 호출 실패');
+                }
+                
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+        */
+
+        async function getCertification() {
+            try {
+                errorMessage.classList.remove('show');
+                
+                // 로딩 상태
+                loadingState.style.display = 'block';
+                loadingState.innerHTML = '<p class="loading-text">자격증 정보를 불러오는 중...</p>';
+                certContent.style.display = 'none';
+                getCertBtn.disabled = true;
+
+                // 로딩 효과 (실제 API 호출을 시뮬레이션)
+                await new Promise(resolve => setTimeout(resolve, 800));
+
+                // 랜덤 자격증 선택
+                const randomCert = sampleCertifications[Math.floor(Math.random() * sampleCertifications.length)];
+
+                // 자격증 정보 표시
+                displayCertification(randomCert);
+
+                loadingState.style.display = 'none';
+                certContent.style.display = 'block';
+                certCard.classList.add('fade-in');
+
+            } catch (error) {
+                loadingState.style.display = 'none';
+                certContent.style.display = 'none';
+                
+                errorMessage.textContent = '⚠️ 자격증 정보를 불러오지 못했습니다. 다시 시도해주세요.';
+                errorMessage.classList.add('show');
+                
+                console.error('Error:', error);
+            } finally {
+                getCertBtn.disabled = false;
+            }
+        }
+
+        function displayCertification(cert) {
+            const subjectsHTML = cert.subjects.map(subject => 
+                `<div class="subject-item">• ${subject}</div>`
+            ).join('');
+
+            certContent.innerHTML = `
+                <div class="cert-header">
+                    <div>
+                        <h2 class="cert-title">${cert.name}</h2>
+                    </div>
+                    <div class="cert-badge">${cert.grade}</div>
+                </div>
+                
+                <div class="cert-info">
+                    <div class="info-row">
+                        <span class="info-label">분야</span>
+                        <span class="info-value">${cert.field}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">응시자격</span>
+                        <span class="info-value">관련 학과 졸업 또는 실무경력 ${cert.career}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">수수료</span>
+                        <span class="info-value">${cert.examFee}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">설명</span>
+                        <span class="info-value">${cert.description}</span>
+                    </div>
+                </div>
+
+                <div class="subjects">
+                    <div class="subjects-title">📚 시험 과목</div>
+                    ${subjectsHTML}
+                </div>
+            `;
+        }
+
+        // 페이지 로드시 첫 자격증 표시
+        window.addEventListener('load', () => {
+            loadingState.innerHTML = '<p class="loading-text">버튼을 눌러 자격증 정보를 확인하세요!</p>';
+        });
+    </script>
+</body>
+</html>
